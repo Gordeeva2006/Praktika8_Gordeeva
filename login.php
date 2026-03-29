@@ -61,7 +61,7 @@
 				var loading = document.getElementsByClassName("loading")[0];
 				var button = document.getElementsByClassName("button")[0];
 				
-				var _login = document.getElementsByName("_login")[0].value;
+				var _login = document.getElementsByName("_login")[0].value.trim();
 				var _password = document.getElementsByName("_password")[0].value;
 				loading.style.display = "block";
 				button.className = "button_diactive";
@@ -82,17 +82,19 @@
 					// отключаем установку заголовка типа запроса. Так jQuery скажет серверу что это строковой запрос
 					contentType : false, 
 					// функция успешного ответа сервера
-					success: function (_data) {
-						console.log("Авторизация прошла успешно, id: " +_data);
-						if(_data == "") {
-							loading.style.display = "none";
-							button.className = "button";
-							alert("Логин или пароль не верный.");
-						} else {
-							localStorage.setItem("token", _data);
-							location.reload();
-							loading.style.display = "none";
-							button.className = "button";
+					success: function (response) {
+						loading.style.display = "none";
+						button.disabled = false;
+						button.className = "button";
+
+						console.log("Ответ сервера:", response);
+
+						if (response === "") {
+							alert("Логин или пароль неверны");
+							document.getElementsByName("_login")[0].focus();
+						}
+						else {
+							window.location.href = "mail.php";
 						}
 					},
 					// функция ошибки
