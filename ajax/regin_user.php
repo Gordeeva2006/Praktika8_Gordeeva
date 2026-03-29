@@ -18,7 +18,9 @@
 	if($user_read = $query_user->fetch_row()) {
 		echo $id;
 	} else {
-		$mysqli->query("INSERT INTO `users`(`login`, `password`, `roll`) VALUES ('".$login."', '".$password."', 0)");
+		$token = password_hash($_SESSION['user'], PASSWORD_DEFAULT);
+        $_SESSION['token'] = $token;
+		$mysqli->query("INSERT INTO `users`(`login`, `password`, `roll`, `token`) VALUES ('".$login."', '".$password."', 0, '".$token."')");
 		
 		$query_user = $mysqli->query("SELECT * FROM `users` WHERE `login`='".$login."' AND `password`= '".$password."';");
 		$user_new = $query_user->fetch_row();
